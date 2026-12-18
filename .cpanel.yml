@@ -4,21 +4,8 @@ deployment:
     - /bin/mkdir -p /home/mdxjvvvtl/goldenislandtours.com/assets
     - /bin/cp -a assets/. /home/mdxjvvvtl/goldenislandtours.com/assets/
     - /bin/cp -R css /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp -R js /home/mdxjvvvtl/goldenislandtours.com/
     - /bin/cp .htaccess /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp index.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp contact.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp east-coast.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp honeymoon-1.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp honeymoon-2.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp honeymoon-packages.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp inquire.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp north-coast.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp other-packages.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp privacy-policy.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp terms-conditions.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp tours.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp transport.html /home/mdxjvvvtl/goldenislandtours.com/
-    - /bin/cp trip-details.html /home/mdxjvvvtl/goldenislandtours.com/
+    # The React build: every page as plain .html plus the hashed script in js/ (run `npm run build` before pushing).
+    - /bin/cp -a dist/. /home/mdxjvvvtl/goldenislandtours.com/
     - /bin/cp robots.txt /home/mdxjvvvtl/goldenislandtours.com/
     - /bin/cp sitemap.xml /home/mdxjvvvtl/goldenislandtours.com/

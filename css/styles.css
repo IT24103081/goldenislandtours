@@ -4087,3 +4087,8 @@ a, button, input[type="button"], input[type="submit"], label {
         justify-content: center;
     }
 }
+
+/* React build: hide the splash on repeat visits until the app removes it (avoids a flash before hydration). */
+.splash-seen .splash-screen {
+    display: none;
+}
