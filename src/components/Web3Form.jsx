@@ -63,6 +63,7 @@ export default function Web3Form({ id, validate, children }) {
 
   return (
     <form id={id} action="https://api.web3forms.com/submit" method="POST" onSubmit={onSubmit}>
+      <input type="hidden" name="access_key" defaultValue={import.meta.env.VITE_WEB3FORMS_ACCESS_KEY} />
       <Sending.Provider value={sending}>{children}</Sending.Provider>
       {status && (
         <div

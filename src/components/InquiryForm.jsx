@@ -169,7 +169,6 @@ export default function InquiryForm() {
 
   return (
     <Web3Form id="inquiryForm" validate={validateInquiry}>
-      <input type="hidden" name="access_key" defaultValue="25ce49e8-3285-431c-9b70-ccd280aa516e" />
       <input type="hidden" name="name" defaultValue="" />
       <input type="hidden" name="subject" defaultValue="New Tour Inquiry - Golden Island Tours" />
       <div className="form-grid">

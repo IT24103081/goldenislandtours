@@ -1,0 +1,1 @@
+import{n as e}from"./main-DwxZfHDC.js";var t=e();function n({children:e,...n}){let r=n[`data-tour-link`],i=e=>{e.target.closest(`a, button`)||(window.location.href=r)},a=e=>{(e.key===`Enter`||e.key===` `)&&(e.preventDefault(),window.location.href=r)};return t.jsx(`article`,{...n,onClick:i,onKeyDown:a,children:e})}export{n as t};

@@ -101,7 +101,6 @@ export default function Page() {
                 SEND A MESSAGE
               </h3>
               <Web3Form id="contactForm">
-                <input type="hidden" name="access_key" defaultValue="25ce49e8-3285-431c-9b70-ccd280aa516e" />
                 <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
                   <div className="form-group full-width">
                     <label className="form-label">Full Name</label>

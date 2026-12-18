@@ -6,8 +6,7 @@ const initRouteMap = (routeMapElement, { center, zoom, routeStops }) => {
   if (!routeMapElement || typeof L === 'undefined') {
     return;
   }
-  const orsApiKey =
-    'eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjcyOTcwM2E3ODJiMTRhMWNhYjJiZjhjN2Q4NjY2ODZhIiwiaCI6Im11cm11cjY0In0=';
+  const orsApiKey = import.meta.env.VITE_ORS_API_KEY;
   const map = L.map(routeMapElement, {
     zoomControl: true,
     scrollWheelZoom: false,

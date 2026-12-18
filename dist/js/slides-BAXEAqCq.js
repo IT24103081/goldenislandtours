@@ -1,1 +1,0 @@
-import{i as e}from"./main-ClPWaEzA.js";var t=e();function n(e,n,r){let i=-1;return t.Children.map(e,e=>{if(!t.isValidElement(e))return e;i+=1;let a=e.props.className.split(` `).filter(e=>e!==`active`).join(` `);return t.cloneElement(e,{className:i===n?`${a} active`:a,...r?.(e)})})}var r=e=>t.Children.toArray(e).filter(t.isValidElement).length;export{n,r as t};
