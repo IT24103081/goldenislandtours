@@ -1,1 +1,0 @@
-import{n as e}from"./main-DwxZfHDC.js";var t=e();function n({number:e=`94764734460`}){return t.jsx(`a`,{href:`https://wa.me/${e}`,target:`_blank`,rel:`noopener noreferrer`,className:`whatsapp-btn`,"aria-label":`Chat on WhatsApp`,children:t.jsx(`img`,{src:`https://cdn-icons-png.flaticon.com/512/733/733585.png`,alt:`WhatsApp`})})}export{n as t};

@@ -292,7 +292,8 @@ h3,
     visibility: visible;
     pointer-events: auto;
     transform: translateX(-50%) translateY(0) scale(1);
-    animation: navDropdownIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    /* One effect only: a keyframe animation on top of this transition made the menu pop in twice (Safari). */
+    transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
 }
 
 .nav-item-dropdown:hover .nav-link::after,
@@ -319,17 +320,6 @@ h3,
     transform: translateX(2px);
 }
 
-@keyframes navDropdownIn {
-    0% {
-        opacity: 0;
-        transform: translateX(-50%) translateY(12px) scale(0.97);
-    }
-    100% {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0) scale(1);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .nav-dropdown,
     .nav-dropdown-link,
@@ -339,7 +329,7 @@ h3,
 
     .nav-item-dropdown:hover .nav-dropdown,
     .nav-item-dropdown:focus-within .nav-dropdown {
-        animation: none;
+        transition: none;
     }
 }
 
@@ -2089,7 +2079,7 @@ section {
         transform: none;
         padding: 0;
         text-align: center;
-        display: flex;
+        display: none;
         flex-direction: column;
         align-items: center;
     }
@@ -2098,6 +2088,20 @@ section {
     .nav-item-dropdown:focus-within .nav-dropdown {
         transform: none;
         animation: none;
+    }
+
+    /* Drawer: the tours sub-menu opens only when TOURS is tapped (the "expanded" class), arrow flips with it. */
+    .nav-item-dropdown.expanded .nav-dropdown {
+        display: flex;
+    }
+
+    .nav-item-dropdown:hover .nav-link::after,
+    .nav-item-dropdown:focus-within .nav-link::after {
+        transform: rotate(45deg);
+    }
+
+    .nav-item-dropdown.expanded .nav-link::after {
+        transform: rotate(225deg) translateY(-1px);
     }
 
     .nav-dropdown-link {

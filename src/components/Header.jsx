@@ -32,10 +32,13 @@ export default function Header({
   phone2 = ['tel:+94764734460', '+94 76 473 4460'],
 }) {
   const [open, setOpen] = useState(false);
+  // Mobile drawer only: the tours sub-menu stays closed until TOURS is tapped.
+  const [toursOpen, setToursOpen] = useState(false);
 
   const toggleMenu = () => {
     const next = !open;
     setOpen(next);
+    setToursOpen(false);
     document.body.classList.toggle('nav-open', next);
     document.body.style.overflow = next ? 'hidden' : '';
   };
@@ -46,10 +49,17 @@ export default function Header({
     document.body.style.overflow = '';
   };
 
+  // In the open drawer, TOURS opens/closes its sub-menu instead of leaving the page ("Annual Tour" goes there).
+  const onToursClick = (event) => {
+    if (!open) return closeMenu();
+    event.preventDefault();
+    setToursOpen(!toursOpen);
+  };
+
   const logo = <img src="assets/headerlogo.webp" className="header-logo" alt="Golden Island Tours" />;
   const linkClass = (base, isActive) => (isActive ? `${base} active` : base);
-  const navLink = ([key, href, label]) => (
-    <a key={key} href={href} className={linkClass('nav-link', active === key)} onClick={closeMenu}>
+  const navLink = ([key, href, label], onClick = closeMenu, extra = {}) => (
+    <a key={key} href={href} className={linkClass('nav-link', active === key)} onClick={onClick} {...extra}>
       {label}
     </a>
   );
@@ -86,8 +96,8 @@ export default function Header({
           </div>
           <nav className={open ? 'nav open' : 'nav'}>
             {navLink(NAV[0])}
-            <div className="nav-item nav-item-dropdown">
-              {navLink(NAV[1])}
+            <div className={toursOpen ? 'nav-item nav-item-dropdown expanded' : 'nav-item nav-item-dropdown'}>
+              {navLink(NAV[1], onToursClick, { 'aria-expanded': open ? toursOpen : undefined })}
               <div className="nav-dropdown" aria-label="Tour categories">
                 {DROPDOWN.filter(([key]) => key !== 'five' || dropdownActive === 'five').map(([key, href, label]) => (
                   <a
@@ -101,7 +111,7 @@ export default function Header({
                 ))}
               </div>
             </div>
-            {NAV.slice(2).map(navLink)}
+            {NAV.slice(2).map((item) => navLink(item))}
           </nav>
           {cta && (
             <button className="header-cta" onClick={goToInquire}>
